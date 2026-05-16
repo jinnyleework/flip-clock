@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dial</title>
+    <link rel="stylesheet" href="css/dial.css" />
+  </head>
+  <body>
+    <main class="dial-scene">
+      <div
+        class="dial"
+        id="dial"
+        role="slider"
+        aria-label="Control dial"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="70"
+      >
+        <svg class="dial__segments" viewBox="0 0 220 220" aria-hidden="true">
+          <g class="dial__segment-track" data-segment-track></g>
+        </svg>
+        <div class="dial__assembly">
+          <div class="dial__bezel">
+            <div class="dial__well">
+              <button type="button" class="dial__knob" data-dial-knob aria-label="Rotate dial">
+                <span class="dial__knob-dot" data-dial-dot></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="js/dial.js"></script>
+  </body>
+</html>
