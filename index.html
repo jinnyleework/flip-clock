@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flip Clock</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="scene">
+      <nav class="site-nav">
+        <a href="index.html" aria-current="page">Wall clock</a>
+        <span aria-hidden="true">·</span>
+        <a href="countdown.html">Elapsed</a>
+      </nav>
+      <div class="clock" aria-label="Flip clock" role="timer">
+        <div class="clock-frame">
+          <div class="clock-top">
+            <div class="clock-button-well">
+              <button
+                type="button"
+                class="clock-button"
+                id="clock-button"
+                aria-label="Toggle dim mode"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+          <div class="clock-face">
+            <div class="clock-glass"></div>
+            <div class="time-row" id="clock-digits">
+              <div class="time-group time-group--hours">
+                <div class="flip-digit" data-flip-digit></div>
+                <div class="flip-digit" data-flip-digit></div>
+              </div>
+              <div class="time-group time-group--minutes">
+                <div class="flip-digit" data-flip-digit></div>
+                <div class="flip-digit" data-flip-digit></div>
+              </div>
+              <div class="time-group time-group--seconds">
+                <div class="flip-digit" data-flip-digit></div>
+                <div class="flip-digit" data-flip-digit></div>
+              </div>
+            </div>
+            <span class="clock-brand">Bodet</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

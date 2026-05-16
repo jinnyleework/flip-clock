@@ -1,0 +1,194 @@
+/* Shared split-flap digit (used by wall clock + countdown) */
+
+.flip-digit {
+  position: relative;
+  width: var(--digit-width);
+  height: var(--digit-height);
+  perspective: 900px;
+  font-size: calc(var(--digit-height) * 0.82);
+  font-weight: 700;
+  color: var(--digit-color);
+  line-height: var(--digit-height);
+  text-align: center;
+}
+
+.flip-digit__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.flip-digit__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--face-bg);
+}
+
+.flip-digit__half--top {
+  top: 0;
+  z-index: 1;
+  border-radius: var(--digit-radius) var(--digit-radius) 0 0;
+}
+
+.flip-digit__half--bottom {
+  bottom: 0;
+  z-index: 0;
+  border-radius: 0 0 var(--digit-radius) var(--digit-radius);
+}
+
+.flip-digit__text {
+  display: block;
+  height: var(--digit-height);
+  line-height: var(--digit-height);
+}
+
+.flip-digit__half--bottom .flip-digit__text {
+  transform: translateY(-50%);
+}
+
+.flip-digit__inner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.25) 40%,
+    rgba(255, 255, 255, 0.04)
+  );
+  z-index: 8;
+  pointer-events: none;
+}
+
+.flip-digit__flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  visibility: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  background: var(--face-bg);
+}
+
+.flip-digit__flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.35)
+  );
+}
+
+.flip-digit__flap--top {
+  top: 0;
+  z-index: 4;
+  transform-origin: 50% 100%;
+  transform: rotateX(0deg);
+  border-radius: var(--digit-radius) var(--digit-radius) 0 0;
+}
+
+.flip-digit__flap--bottom {
+  bottom: 0;
+  z-index: 3;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  border-radius: 0 0 var(--digit-radius) var(--digit-radius);
+}
+
+.flip-digit__flap--top .flip-digit__text {
+  display: block;
+  height: var(--digit-height);
+  line-height: var(--digit-height);
+}
+
+.flip-digit__flap--bottom .flip-digit__text {
+  display: block;
+  height: var(--digit-height);
+  line-height: var(--digit-height);
+  transform: translateY(-50%);
+}
+
+.flip-digit.is-flipping-top .flip-digit__flap--top {
+  visibility: visible;
+  animation: flip-fold-down var(--flip-phase) cubic-bezier(0.55, 0.06, 0.68, 0.19)
+    forwards;
+}
+
+.flip-digit.is-flipping-top .flip-digit__flap--top::before {
+  animation: flip-shade-down var(--flip-phase) ease-in forwards;
+}
+
+.flip-digit.is-flipping-bottom .flip-digit__flap--bottom {
+  visibility: visible;
+  z-index: 5;
+  animation: flip-fold-up var(--flip-phase) cubic-bezier(0.22, 0.61, 0.36, 1)
+    forwards;
+}
+
+.flip-digit.is-flipping-bottom .flip-digit__flap--bottom::before {
+  animation: flip-shade-up var(--flip-phase) ease-out forwards;
+}
+
+@keyframes flip-fold-down {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flip-fold-up {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes flip-shade-down {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes flip-shade-up {
+  0% {
+    opacity: 0.55;
+  }
+  60% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --flip-phase: 0.01s;
+  }
+}
