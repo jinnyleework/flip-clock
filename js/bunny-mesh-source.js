@@ -108,6 +108,21 @@ function preferDrawFrames() {
 export function loadBunnyFrames() {
   const size = 20;
 
+  const sequence = loadFrameSequence(size);
+  if (sequence) {
+    const frames = sequence.grids
+      .map((grid) => trimMesh(gridToRows(grid)))
+      .filter((rows) => rows.length);
+    if (frames.length) {
+      return {
+        frames,
+        source: "draw-sequence",
+        build: FILE_RUN_BUILD,
+        frameMs: FILE_RUN_MS,
+      };
+    }
+  }
+
   if (FILE_RUN_FRAMES.length >= 2 && !preferDrawFrames()) {
     return {
       frames: FILE_RUN_FRAMES,
@@ -115,14 +130,6 @@ export function loadBunnyFrames() {
       build: FILE_RUN_BUILD,
       frameMs: FILE_RUN_MS,
     };
-  }
-
-  const sequence = loadFrameSequence(size);
-  if (sequence) {
-    const frames = sequence.grids
-      .map((grid) => trimMesh(gridToRows(grid)))
-      .filter((rows) => rows.length);
-    if (frames.length) return { frames, source: "draw-sequence" };
   }
 
   try {
