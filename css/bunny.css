@@ -1,0 +1,171 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #171717;
+  --paper: #ffffff;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bunny-scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.bunny-scene__hint {
+  font-size: 0.8125rem;
+  color: #888;
+}
+
+.bunny-scene__hint a {
+  color: var(--ink);
+}
+
+.bunny-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 200px;
+  padding-bottom: 1rem;
+}
+
+.bunny-speed {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: #888;
+  width: min(100%, 320px);
+}
+
+.bunny-speed__label {
+  flex-shrink: 0;
+}
+
+.bunny-speed input[type="range"] {
+  flex: 1;
+  accent-color: var(--ink);
+}
+
+.bunny-speed__value {
+  flex-shrink: 0;
+  font: 11px/1.4 ui-monospace, monospace;
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+.bunny-export {
+  width: min(100%, 360px);
+  padding-top: 0.5rem;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bunny-export__title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.bunny-export__hint {
+  font-size: 0.75rem;
+  color: #888;
+  line-height: 1.45;
+}
+
+.bunny-export__scale {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #888;
+}
+
+.bunny-export__scale select {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 2px;
+}
+
+.bunny-export__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bunny-export__btn {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.bunny-export__btn:hover {
+  background: #f4f4f4;
+}
+
+.bunny-export__status {
+  font-size: 0.75rem;
+  color: #888;
+  min-height: 1.2em;
+}
+
+.bunny-build {
+  font: 11px/1.4 monospace;
+  color: #888;
+  letter-spacing: 0.04em;
+}
+
+.pixel-canvas {
+  display: grid;
+  gap: 0;
+  width: min(90vw, 320px);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-canvas--mesh {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+
+.pixel-canvas__cell {
+  aspect-ratio: 1;
+  background: var(--paper);
+}
+
+.pixel-canvas--mesh .pixel-canvas__cell.is-on {
+  background: var(--ink);
+}
+
+.pixel-canvas--mesh .pixel-canvas__cell.is-eye {
+  background: var(--paper);
+}

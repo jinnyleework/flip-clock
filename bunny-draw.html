@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Draw Pixel Bunny</title>
+    <link rel="stylesheet" href="css/bunny-draw.css" />
+  </head>
+  <body>
+    <main class="draw-scene">
+      <header class="draw-header">
+        <h1 class="draw-title">Pixel bunny · run frames</h1>
+        <p class="draw-hint">20 × 20 · set cycle order · pick any frame as ghost overlay</p>
+        <p class="draw-frame-label" id="frame-label">Editing frame 1</p>
+      </header>
+
+      <div class="draw-layout">
+        <div class="draw-layout__main">
+          <div class="draw-frame-bar">
+            <div id="frame-tabs" class="draw-frame-tabs" role="tablist" aria-label="Edit frame"></div>
+            <button type="button" class="draw-action" id="add-frame-btn">+ Frame</button>
+            <button type="button" class="draw-action" id="remove-frame-btn" disabled>− Frame</button>
+          </div>
+
+          <div class="draw-ghost-controls">
+            <label class="draw-ghost-toggle">
+              <input type="checkbox" id="ghost-toggle" checked />
+              Show ghost
+            </label>
+            <label class="draw-ghost-picker">
+              <span class="draw-ghost-picker__label">Ghost frame</span>
+              <select id="ghost-select" aria-label="Choose ghost frame"></select>
+            </label>
+          </div>
+
+          <div class="draw-board-wrap">
+            <div
+              id="draw-board"
+              class="draw-board"
+              role="application"
+              aria-label="20 by 20 pixel drawing board"
+            ></div>
+          </div>
+
+          <div class="draw-toolbar">
+            <div class="draw-tools" role="toolbar" aria-label="Drawing tools">
+              <button type="button" class="draw-tool is-active" data-tool="paint" aria-pressed="true">
+                Paint
+              </button>
+              <button type="button" class="draw-tool" data-tool="erase" aria-pressed="false">
+                Erase
+              </button>
+              <button type="button" class="draw-tool" data-tool="eye" aria-pressed="false">
+                Eye
+              </button>
+            </div>
+            <button type="button" class="draw-action" id="clear-btn">Clear frame</button>
+            <button type="button" class="draw-action" id="export-btn">Export all</button>
+            <a class="draw-action draw-action--link" id="animate-btn" href="bunny.html">Preview cycle</a>
+          </div>
+        </div>
+
+        <aside class="draw-order-panel">
+          <h2 class="draw-order-panel__title">Cycle order</h2>
+          <p class="draw-order-panel__hint">Top plays first · ↑ earlier · ↓ later</p>
+          <ol id="frame-order-list" class="draw-order-list"></ol>
+        </aside>
+      </div>
+
+      <label class="draw-export">
+        <span class="draw-export__label">Mesh output</span>
+        <textarea id="export-out" rows="18" readonly spellcheck="false"></textarea>
+        <button type="button" class="draw-action" id="copy-btn">Copy</button>
+      </label>
+    </main>
+    <script type="module" src="js/bunny-draw.js?v=6"></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>Pixel Bunny</title>
+    <link rel="stylesheet" href="css/bunny.css" />
+  </head>
+  <body>
+    <main class="bunny-scene">
+      <p class="bunny-scene__hint">
+        Cycles all drawn frames ·
+        <a href="bunny-draw.html">edit frames</a>
+      </p>
+      <div class="bunny-stage">
+        <div
+          class="pixel-canvas pixel-canvas--mesh"
+          data-pixel-art="bunny"
+          role="img"
+          aria-label="Pixel bunny running on the spot"
+        ></div>
+      </div>
+      <label class="bunny-speed">
+        <span class="bunny-speed__label">Speed</span>
+        <input
+          type="range"
+          id="speed-slider"
+          min="80"
+          max="800"
+          step="20"
+          value="280"
+          aria-valuetext="280 milliseconds per frame"
+        />
+        <span class="bunny-speed__value" id="speed-value">280 ms</span>
+      </label>
+      <section class="bunny-export" aria-labelledby="export-heading">
+        <h2 id="export-heading" class="bunny-export__title">Export for portfolio</h2>
+        <p class="bunny-export__hint">
+          Uses your current speed slider · scale sets output resolution
+        </p>
+        <label class="bunny-export__scale">
+          <span>Scale</span>
+          <select id="export-scale" aria-label="Export scale">
+            <option value="8">8× (small)</option>
+            <option value="16" selected>16× (medium)</option>
+            <option value="32">32× (large)</option>
+          </select>
+        </label>
+        <div class="bunny-export__actions">
+          <button type="button" class="bunny-export__btn" id="export-gif-btn">GIF</button>
+          <button type="button" class="bunny-export__btn" id="export-sheet-btn">Sprite sheet</button>
+          <button type="button" class="bunny-export__btn" id="export-webm-btn">WebM video</button>
+        </div>
+        <p class="bunny-export__status" id="export-status" aria-live="polite"></p>
+      </section>
+      <p class="bunny-build" id="bunny-build" hidden></p>
+    </main>
+    <script type="module" src="js/bunny-page.js?v=9"></script>
+  </body>
+</html>

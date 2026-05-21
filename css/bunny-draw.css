@@ -1,0 +1,388 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #171717;
+  --paper: #ffffff;
+  --muted: #888;
+  --grid-bg: #ececec;
+  --frame-border: #d4d4d4;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.draw-scene {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.draw-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.draw-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.draw-hint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.draw-frame-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.draw-frame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.draw-frame-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.draw-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.draw-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.draw-ghost-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.draw-ghost-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.draw-ghost-toggle input {
+  accent-color: var(--ink);
+}
+
+.draw-ghost-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.draw-ghost-picker__label {
+  white-space: nowrap;
+}
+
+.draw-ghost-picker select {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--frame-border);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 6rem;
+}
+
+.draw-order-panel {
+  flex: 0 0 11rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.draw-order-panel__title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.draw-order-panel__hint {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.draw-order-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.draw-order-item {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--frame-border);
+  border-radius: 2px;
+  background: var(--paper);
+}
+
+.draw-order-item.is-active {
+  border-color: var(--ink);
+  background: #f8f8f8;
+}
+
+.draw-order-item__pos {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+.draw-order-item__label {
+  font: inherit;
+  font-size: 0.8125rem;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.draw-order-item__label:hover {
+  text-decoration: underline;
+}
+
+.draw-order-item__actions {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.draw-order-item__move {
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--frame-border);
+  background: var(--paper);
+  border-radius: 2px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.draw-order-item__move:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.draw-order-item__move:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.draw-frame-tab {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--frame-border);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.draw-frame-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.draw-board-wrap {
+  overflow: auto;
+  border: 1px solid var(--frame-border);
+  background: var(--grid-bg);
+  width: fit-content;
+  max-width: 100%;
+  touch-action: none;
+  border-radius: 2px;
+}
+
+.draw-board {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  gap: 1px;
+  width: min(92vw, 520px);
+  aspect-ratio: 1;
+  background: var(--grid-bg);
+  user-select: none;
+  cursor: crosshair;
+}
+
+.draw-cell {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  background: var(--paper);
+  cursor: inherit;
+  overflow: hidden;
+}
+
+.draw-cell.has-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d4649a;
+  opacity: 0.38;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.draw-cell.has-ghost.is-ghost-eye::before {
+  background: var(--paper);
+  opacity: 0.85;
+  box-shadow: inset 0 0 0 1px #d4649a;
+}
+
+.draw-cell.is-on,
+.draw-cell.is-eye {
+  z-index: 1;
+}
+
+.draw-cell:focus-visible {
+  outline: 1px solid rgba(23, 23, 23, 0.35);
+  outline-offset: -1px;
+}
+
+.draw-cell.is-on {
+  background: var(--ink);
+}
+
+.draw-cell.is-eye {
+  background: var(--paper);
+}
+
+.draw-cell.is-on.is-eye {
+  background: var(--paper);
+}
+
+.draw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.draw-tools {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.draw-tool,
+.draw-action {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.draw-tool:hover,
+.draw-action:hover {
+  background: #f4f4f4;
+}
+
+.draw-tool.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.draw-action--link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.draw-export {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.draw-export__label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#export-out {
+  width: 100%;
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  padding: 0.75rem;
+  border: 1px solid var(--frame-border);
+  border-radius: 2px;
+  resize: vertical;
+  min-height: 10rem;
+}
+
+#export-out:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

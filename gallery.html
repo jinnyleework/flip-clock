@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Gallery</title>
+    <link rel="stylesheet" href="css/gallery.css" />
+  </head>
+  <body>
+    <main class="gallery-scene">
+      <header class="gallery-header">
+        <p class="gallery-eyebrow">Constant Motion · Experiment</p>
+        <h1 class="gallery-title">Pixel Gallery</h1>
+        <p class="gallery-lede">
+          Low-resolution studies — cross-stitch, mesh figures, masked silhouettes, and icon sheets.
+        </p>
+      </header>
+
+      <div class="gallery-grid">
+        <article class="gallery-card gallery-card--paper gallery-card--featured">
+          <div class="gallery-card__frame">
+            <div
+              class="pixel-canvas pixel-canvas--mesh"
+              data-pixel-art="pen"
+              role="img"
+              aria-label="Pixel art fountain pen side view on mesh grid"
+            ></div>
+          </div>
+          <figcaption class="gallery-card__caption">
+            <span class="gallery-card__fig">FIG. 02</span>
+            <span class="gallery-card__meta">Fountain pen · 20 × 20 meshes</span>
+          </figcaption>
+        </article>
+
+        <article class="gallery-card gallery-card--paper">
+          <div class="gallery-card__frame">
+            <img
+              src="assets/image-38e3e337-98b6-476d-8653-888d8d66113d.png"
+              alt="Pixelated flower bouquet in cross-stitch style"
+              width="640"
+              height="640"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="gallery-card__caption">
+            <span class="gallery-card__fig">FIG. 01</span>
+            <span class="gallery-card__meta">Bouquet · needlework</span>
+          </figcaption>
+        </article>
+
+        <article class="gallery-card gallery-card--mesh">
+          <div class="gallery-card__frame">
+            <img
+              src="assets/image-26ad57d1-501c-45fe-9466-c74f59ef0695.png"
+              alt="Pixel rabbit silhouette on a 16 by 19 mesh grid"
+              width="640"
+              height="760"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="gallery-card__caption">
+            <span class="gallery-card__fig">FIG. 66</span>
+            <span class="gallery-card__meta">16 × 19 meshes</span>
+          </figcaption>
+        </article>
+
+        <article class="gallery-card gallery-card--experiment">
+          <div class="gallery-card__frame">
+            <img
+              src="assets/image-b809b412-77d5-4584-b37f-7864717007a3.png"
+              alt="Pixelated runner silhouette filled with landscape"
+              width="640"
+              height="800"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="gallery-card__caption gallery-card__caption--overlay">
+            <span class="gallery-card__label">Constant Motion</span>
+            <span class="gallery-card__label">Experiment</span>
+          </figcaption>
+        </article>
+
+        <article class="gallery-card gallery-card--icons">
+          <div class="gallery-card__frame">
+            <img
+              src="assets/image-b55c064a-2543-4a52-a292-d977e6ac2289.png"
+              alt="Grid of white pixel plant icons on dark background"
+              width="640"
+              height="640"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="gallery-card__caption">
+            <span class="gallery-card__fig">SHEET A</span>
+            <span class="gallery-card__meta">Foliage · 5 × 5 icons</span>
+          </figcaption>
+        </article>
+
+        <article class="gallery-card gallery-card--mesh gallery-card--live">
+          <div class="gallery-card__frame">
+            <div
+              class="pixel-canvas pixel-canvas--mesh"
+              data-pixel-art="rabbit"
+              role="img"
+              aria-label="Procedural pixel rabbit on mesh grid"
+            ></div>
+          </div>
+          <figcaption class="gallery-card__caption">
+            <span class="gallery-card__fig">FIG. 67</span>
+            <span class="gallery-card__meta">16 × 19 · live mesh</span>
+          </figcaption>
+        </article>
+      </div>
+    </main>
+    <script type="module" src="js/gallery.js"></script>
+  </body>
+</html>
