@@ -1,4 +1,9 @@
-import { BUNNY_MESH as FILE_MESH } from "./art/bunny.js";
+import { BUNNY_MESH as FILE_MESH, BUNNY_BUILD } from "./art/bunny.js";
+import {
+  BUNNY_RUN_BUILD as FILE_RUN_BUILD,
+  BUNNY_RUN_FRAMES as FILE_RUN_FRAMES,
+  BUNNY_RUN_FRAME_MS as FILE_RUN_MS,
+} from "./art/bunny-run-frames.js";
 
 const FRAMES_KEY = "bunny-draw-frames";
 const LEGACY_A = "bunny-draw-frame-a";
@@ -90,9 +95,27 @@ function loadLegacyGrids(size) {
   return any ? grids : null;
 }
 
+function preferDrawFrames() {
+  try {
+    if (new URLSearchParams(location.search).get("draw") === "1") return true;
+    return localStorage.getItem("bunny-prefer-draw") === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** @returns {{ frames: string[][], source: string }} */
 export function loadBunnyFrames() {
   const size = 20;
+
+  if (FILE_RUN_FRAMES.length >= 2 && !preferDrawFrames()) {
+    return {
+      frames: FILE_RUN_FRAMES,
+      source: "file-run",
+      build: FILE_RUN_BUILD,
+      frameMs: FILE_RUN_MS,
+    };
+  }
 
   const sequence = loadFrameSequence(size);
   if (sequence) {
@@ -120,5 +143,14 @@ export function loadBunnyFrames() {
     if (frames.length) return { frames, source: "draw-legacy" };
   }
 
-  return { frames: [FILE_MESH], source: "file-fallback" };
+  if (FILE_RUN_FRAMES.length >= 2) {
+    return {
+      frames: FILE_RUN_FRAMES,
+      source: "file-run",
+      build: FILE_RUN_BUILD,
+      frameMs: FILE_RUN_MS,
+    };
+  }
+
+  return { frames: [FILE_MESH], source: "file-fallback", build: BUNNY_BUILD };
 }
