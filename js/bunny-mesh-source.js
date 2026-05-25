@@ -42,10 +42,14 @@ function emptyGrid(size) {
   return Array.from({ length: size }, () => Array(size).fill(0));
 }
 
-export function saveFrameSequence(grids, size, { ghostIndex = 0, showGhost = true } = {}) {
+export function saveFrameSequence(
+  grids,
+  size,
+  { ghostIndex = 0, showGhost = true, ghostSource = "frame" } = {},
+) {
   localStorage.setItem(
     FRAMES_KEY,
-    JSON.stringify({ size, grids, ghostIndex, showGhost })
+    JSON.stringify({ size, grids, ghostIndex, showGhost, ghostSource })
   );
 }
 
@@ -54,12 +58,13 @@ export function loadFrameSequence(size) {
     const raw = localStorage.getItem(FRAMES_KEY);
     if (raw) {
       const data = JSON.parse(raw);
-      const { size: savedSize, grids, ghostIndex, showGhost } = data;
+      const { size: savedSize, grids, ghostIndex, showGhost, ghostSource } = data;
       if (savedSize === size && Array.isArray(grids) && grids.length) {
         return {
           grids,
           ghostIndex: typeof ghostIndex === "number" ? ghostIndex : 0,
           showGhost: showGhost !== false,
+          ghostSource: ghostSource === "rest" ? "rest" : "frame",
         };
       }
     }

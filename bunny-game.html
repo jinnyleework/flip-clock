@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>Bunny Run</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/bunny-game.css" />
+  </head>
+  <body>
+    <main class="bunny-game">
+      <header class="bunny-game__header">
+        <p class="bunny-game__eyebrow">Constant Motion</p>
+        <h1 class="bunny-game__title">Bunny Run</h1>
+        <p class="bunny-game__links">
+          <a href="bunny.html">preview frames</a>
+          <span aria-hidden="true">·</span>
+          <a href="bunny-draw.html">edit frames</a>
+        </p>
+      </header>
+
+      <div class="bunny-game__stage" id="game-stage">
+        <canvas id="game-canvas" aria-label="Bunny runner game"></canvas>
+        <div class="bunny-game__overlay" id="game-overlay" hidden>
+          <p class="bunny-game__message" id="game-message">PRESS SPACE TO START</p>
+        </div>
+      </div>
+
+      <div class="bunny-game__hud">
+        <p class="bunny-game__score" aria-live="polite">
+          <span class="bunny-game__score-label">Score</span>
+          <span id="score-value">00000</span>
+        </p>
+        <p class="bunny-game__hint" id="game-hint">
+          <kbd>Space</kbd> or <kbd>↑</kbd> to jump · tap to jump on mobile
+        </p>
+      </div>
+    </main>
+    <script type="module" src="js/bunny-game.js?v=16"></script>
+  </body>
+</html>

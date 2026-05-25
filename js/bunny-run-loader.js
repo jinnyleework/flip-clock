@@ -2,8 +2,8 @@ import { buildRunFrames } from "./art/bunny-frames.js";
 import { loadBunnyFrames } from "./bunny-mesh-source.js";
 
 const SPEED_KEY = "bunny-preview-speed";
-const GAME_CACHE_KEY = "bunny-game-run-cache-v3";
-const DEFAULT_FRAME_MS = 280;
+const GAME_CACHE_KEY = "bunny-game-run-cache-v4";
+const DEFAULT_FRAME_MS = 200;
 
 export function loadPreviewSpeed() {
   try {

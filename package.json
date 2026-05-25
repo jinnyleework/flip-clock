@@ -1,0 +1,23 @@
+{
+  "name": "clock",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jinnyleework/flip-clock.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jinnyleework/flip-clock/issues"
+  },
+  "homepage": "https://github.com/jinnyleework/flip-clock#readme",
+  "description": "",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

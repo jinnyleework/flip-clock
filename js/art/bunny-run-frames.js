@@ -1,6 +1,6 @@
-/** Committed run cycle — synced from bunny-draw.html */
+/** Committed run cycle — baked for git; edit via bunny-draw.html + extract script */
 export const BUNNY_RUN_BUILD = "draw-export-5f-editor-sync";
-export const BUNNY_RUN_FRAME_MS = 280;
+export const BUNNY_RUN_FRAME_MS = 200;
 
 /** Cycle 1 — 15 × 15 */
 export const BUNNY_RUN_FRAME_1 = [

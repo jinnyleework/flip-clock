@@ -136,7 +136,32 @@ export async function exportWebm(frames, frameMs, scale = 16) {
   await done;
 }
 
-export function initBunnyExport({ getFrames, getFrameMs, getScale }) {
+function framesToModuleSource(frames, frameMs, build) {
+  const blocks = frames
+    .map(
+      (rows, i) =>
+        `/** Cycle ${i + 1} — ${rows[0].length} × ${rows.length} */\nexport const BUNNY_RUN_FRAME_${i + 1} = [\n${rows.map((r) => `  "${r}",`).join("\n")}\n];`,
+    )
+    .join("\n\n");
+  const names = frames.map((_, i) => `BUNNY_RUN_FRAME_${i + 1}`).join(", ");
+  return `/** Committed run cycle — sync from bunny.html (Download frames .js) or .bunny-export.json */\nexport const BUNNY_RUN_BUILD = ${JSON.stringify(build)};\nexport const BUNNY_RUN_FRAME_MS = ${frameMs};\n\n${blocks}\n\nexport const BUNNY_RUN_FRAMES = [${names}];\n`;
+}
+
+export function downloadRunFramesModule(frames, frameMs, build) {
+  if (frames.length < 2) return false;
+  const blob = new Blob([framesToModuleSource(frames, frameMs, build)], {
+    type: "text/javascript",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bunny-run-frames.js";
+  a.click();
+  URL.revokeObjectURL(url);
+  return true;
+}
+
+export function initBunnyExport({ getFrames, getFrameMs, getScale, getBuild }) {
   const setStatus = (msg) => {
     const el = document.getElementById("export-status");
     if (el) el.textContent = msg;
@@ -168,5 +193,19 @@ export function initBunnyExport({ getFrames, getFrameMs, getScale }) {
 
   document.getElementById("export-webm-btn")?.addEventListener("click", () => {
     run(exportWebm, "video", "webm");
+  });
+
+  document.getElementById("export-frames-js-btn")?.addEventListener("click", () => {
+    const frames = getFrames();
+    if (frames.length < 2) {
+      setStatus("Draw at least 2 frames on the editor first.");
+      return;
+    }
+    const ok = downloadRunFramesModule(frames, getFrameMs(), getBuild?.() ?? "unknown");
+    setStatus(
+      ok
+        ? "Downloaded bunny-run-frames.js — drop in clock/js/art/, then run emit + portfolio sync."
+        : "Could not build frames file.",
+    );
   });
 }

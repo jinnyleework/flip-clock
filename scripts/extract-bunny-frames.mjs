@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildRunFrames } from "../js/art/bunny-frames.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clockRoot = path.join(__dirname, "..");
@@ -78,10 +79,16 @@ async function extractFromBrowser() {
       });
       if (payload?.grids?.length >= 2) {
         await context.close();
-        const frames = payload.grids
+        const trimmed = payload.grids
           .map((g) => trimMesh(gridToRows(g)))
           .filter((r) => r.length);
-        return { frames, frameMs: payload.frameMs, build: payload.build, source: `localStorage@${payload.host}` };
+        const frames = buildRunFrames(trimmed);
+        return {
+          frames,
+          frameMs: payload.frameMs,
+          build: `${payload.build}-aligned`,
+          source: `localStorage@${payload.host}`,
+        };
       }
     } catch {
       /* try next host */
@@ -92,22 +99,19 @@ async function extractFromBrowser() {
   return null;
 }
 
-let payload = null;
+let payload = await extractFromBrowser();
 
-if (fs.existsSync(exportJson)) {
+if (!payload && fs.existsSync(exportJson)) {
   const data = JSON.parse(fs.readFileSync(exportJson, "utf8"));
   if (Array.isArray(data.frames) && data.frames.length >= 2) {
+    const aligned = buildRunFrames(data.frames);
     payload = {
-      frames: data.frames,
+      frames: aligned.length ? aligned : data.frames,
       frameMs: data.frameMs ?? 280,
       build: data.build ?? "json-export",
       source: ".bunny-export.json",
     };
   }
-}
-
-if (!payload) {
-  payload = await extractFromBrowser();
 }
 
 if (!payload?.frames?.length) {

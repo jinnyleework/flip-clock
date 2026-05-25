@@ -1,0 +1,463 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #171717;
+  --paper: #fafafa;
+  --muted: #888;
+  --gold: #d4a017;
+  --gold-eye: #fafafa;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bunny-playground {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.bunny-playground.is-carrot-cursor,
+.bunny-playground.is-carrot-cursor * {
+  cursor: none !important;
+}
+
+.bunny-playground__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.bunny-playground__eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.bunny-playground__title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.bunny-playground__hint {
+  margin-top: 0.65rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  max-width: 28rem;
+  line-height: 1.45;
+}
+
+.bunny-playground__back {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 1;
+  font-size: 0.8125rem;
+}
+
+.bunny-playground__back a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.bunny-playground__back a:hover {
+  color: var(--ink);
+}
+
+.bunny-playground__bunny {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  will-change: transform;
+  touch-action: none;
+  cursor: grab;
+}
+
+.bunny-playground__hearts {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 4.5rem;
+  height: 3.5rem;
+  transform: translate(-50%, -0.5rem);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.bunny-playground__sleep {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 4rem;
+  height: 3rem;
+  transform: translate(-10%, -0.2rem);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.bunny-playground__alert {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2rem;
+  height: 2.5rem;
+  transform: translate(-30%, -0.1rem);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.bunny-playground__sleep-z {
+  --z-px: 0.12rem;
+  position: absolute;
+  width: calc(var(--z-px) * 5);
+  height: calc(var(--z-px) * 5);
+  color: #8c8c95;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.bunny-playground__sleep-z::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--z-px);
+  height: var(--z-px);
+  background: currentColor;
+  box-shadow:
+    calc(var(--z-px) * 1) 0 0 currentColor,
+    calc(var(--z-px) * 2) 0 0 currentColor,
+    calc(var(--z-px) * 3) 0 0 currentColor,
+    calc(var(--z-px) * 2) calc(var(--z-px) * 1) 0 currentColor,
+    calc(var(--z-px) * 1) calc(var(--z-px) * 2) 0 currentColor,
+    calc(var(--z-px) * 2) calc(var(--z-px) * 2) 0 currentColor,
+    0 calc(var(--z-px) * 3) 0 currentColor,
+    calc(var(--z-px) * 1) calc(var(--z-px) * 3) 0 currentColor,
+    calc(var(--z-px) * 2) calc(var(--z-px) * 3) 0 currentColor,
+    calc(var(--z-px) * 3) calc(var(--z-px) * 3) 0 currentColor;
+}
+
+.bunny-playground__sleep-z:nth-child(1) {
+  left: 0.4rem;
+  bottom: 0.2rem;
+}
+
+.bunny-playground__sleep-z:nth-child(2) {
+  --z-px: 0.14rem;
+  left: 1.45rem;
+  bottom: 0.95rem;
+}
+
+.bunny-playground__sleep-z:nth-child(3) {
+  --z-px: 0.16rem;
+  left: 2.45rem;
+  bottom: 1.8rem;
+}
+
+.bunny-playground__alert-mark {
+  --bang-px: 0.14rem;
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.35rem;
+  width: calc(var(--bang-px) * 3);
+  height: calc(var(--bang-px) * 8);
+  color: #171717;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+}
+
+.bunny-playground__alert-mark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bang-px);
+  height: var(--bang-px);
+  background: currentColor;
+  box-shadow:
+    calc(var(--bang-px) * 1) 0 0 currentColor,
+    0 calc(var(--bang-px) * 1) 0 currentColor,
+    calc(var(--bang-px) * 1) calc(var(--bang-px) * 1) 0 currentColor,
+    0 calc(var(--bang-px) * 2) 0 currentColor,
+    calc(var(--bang-px) * 1) calc(var(--bang-px) * 2) 0 currentColor,
+    0 calc(var(--bang-px) * 3) 0 currentColor,
+    calc(var(--bang-px) * 1) calc(var(--bang-px) * 3) 0 currentColor,
+    calc(var(--bang-px) * 0.5) calc(var(--bang-px) * 6) 0 currentColor;
+}
+
+.bunny-playground__heart {
+  --heart-px: 0.16rem;
+  position: absolute;
+  width: calc(var(--heart-px) * 6);
+  height: calc(var(--heart-px) * 5);
+  color: #ff6b88;
+  transform: scale(0.78);
+  transform-origin: center bottom;
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+}
+
+.bunny-playground__heart::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--heart-px);
+  height: var(--heart-px);
+  background: currentColor;
+  box-shadow:
+    calc(var(--heart-px) * 1) 0 0 currentColor,
+    calc(var(--heart-px) * 4) 0 0 currentColor,
+    calc(var(--heart-px) * 5) 0 0 currentColor,
+    0 calc(var(--heart-px) * 1) 0 currentColor,
+    calc(var(--heart-px) * 1) calc(var(--heart-px) * 1) 0 currentColor,
+    calc(var(--heart-px) * 2) calc(var(--heart-px) * 1) 0 currentColor,
+    calc(var(--heart-px) * 3) calc(var(--heart-px) * 1) 0 currentColor,
+    calc(var(--heart-px) * 4) calc(var(--heart-px) * 1) 0 currentColor,
+    calc(var(--heart-px) * 5) calc(var(--heart-px) * 1) 0 currentColor,
+    0 calc(var(--heart-px) * 2) 0 currentColor,
+    calc(var(--heart-px) * 1) calc(var(--heart-px) * 2) 0 currentColor,
+    calc(var(--heart-px) * 2) calc(var(--heart-px) * 2) 0 currentColor,
+    calc(var(--heart-px) * 3) calc(var(--heart-px) * 2) 0 currentColor,
+    calc(var(--heart-px) * 4) calc(var(--heart-px) * 2) 0 currentColor,
+    calc(var(--heart-px) * 5) calc(var(--heart-px) * 2) 0 currentColor,
+    calc(var(--heart-px) * 1) calc(var(--heart-px) * 3) 0 currentColor,
+    calc(var(--heart-px) * 2) calc(var(--heart-px) * 3) 0 currentColor,
+    calc(var(--heart-px) * 3) calc(var(--heart-px) * 3) 0 currentColor,
+    calc(var(--heart-px) * 4) calc(var(--heart-px) * 3) 0 currentColor,
+    calc(var(--heart-px) * 2) calc(var(--heart-px) * 4) 0 currentColor,
+    calc(var(--heart-px) * 3) calc(var(--heart-px) * 4) 0 currentColor;
+}
+
+.bunny-playground__heart:nth-child(1) {
+  left: 0.8rem;
+  bottom: 0.6rem;
+}
+
+.bunny-playground__heart:nth-child(2) {
+  left: 1.9rem;
+  bottom: 0.2rem;
+}
+
+.bunny-playground__heart:nth-child(3) {
+  left: 3rem;
+  bottom: 0.75rem;
+}
+
+.bunny-playground__bunny.is-emoting .bunny-playground__hearts {
+  opacity: 1;
+}
+
+.bunny-playground__bunny.is-resting .bunny-playground__sleep {
+  opacity: 1;
+}
+
+.bunny-playground__bunny.is-dragging .bunny-playground__alert {
+  opacity: 1;
+}
+
+.bunny-playground__bunny.is-emoting .bunny-playground__heart {
+  animation: bunny-heart-float 900ms ease-out forwards;
+}
+
+.bunny-playground__bunny.is-dragging .bunny-playground__alert-mark {
+  animation: bunny-alert-pop 700ms ease-out infinite;
+}
+
+.bunny-playground__bunny.is-resting .bunny-playground__sleep-z {
+  animation: bunny-sleep-float 2200ms ease-in-out infinite;
+}
+
+.bunny-playground__bunny.is-resting .bunny-playground__sleep-z:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+.bunny-playground__bunny.is-resting .bunny-playground__sleep-z:nth-child(3) {
+  animation-delay: 440ms;
+}
+
+.bunny-playground__bunny.is-emoting .bunny-playground__heart:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.bunny-playground__bunny.is-emoting .bunny-playground__heart:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.bunny-playground__bunny.is-dragging {
+  cursor: grabbing;
+  z-index: 1000 !important;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+}
+
+.bunny-playground__bunny .pixel-canvas {
+  display: grid;
+  gap: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent;
+  pointer-events: none;
+}
+
+.bunny-playground__bunny.is-resting .pixel-canvas {
+  margin-bottom: -1px;
+}
+
+.bunny-playground__bunny .pixel-canvas__cell {
+  aspect-ratio: 1;
+  background: transparent;
+}
+
+.bunny-playground__bunny .pixel-canvas__cell.is-on {
+  background: var(--ink);
+}
+
+.bunny-playground__bunny .pixel-canvas__cell.is-eye {
+  background: var(--paper);
+}
+
+.bunny-playground__bunny--golden .pixel-canvas__cell.is-on {
+  background: var(--gold);
+}
+
+.bunny-playground__bunny--golden .pixel-canvas__cell.is-eye {
+  background: var(--gold-eye);
+}
+
+.bunny-playground__bunny.is-flipped .pixel-canvas {
+  transform: scaleX(-1);
+}
+
+@keyframes bunny-heart-float {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem) scale(0.35);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(1);
+  }
+}
+
+@keyframes bunny-sleep-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0.4rem) scale(0.8);
+  }
+
+  20%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-0.75rem) translateX(0.2rem) scale(1);
+  }
+}
+
+@keyframes bunny-alert-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.3rem) scale(0.7);
+  }
+
+  20%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-0.35rem) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bunny-playground__bunny.is-dragging {
+    filter: none;
+  }
+
+  .bunny-playground__bunny.is-emoting .bunny-playground__heart {
+    animation-duration: 10ms;
+  }
+
+  .bunny-playground__bunny.is-resting .bunny-playground__sleep-z {
+    animation-duration: 10ms;
+  }
+
+  .bunny-playground__bunny.is-dragging .bunny-playground__alert-mark {
+    animation-duration: 10ms;
+  }
+}
+
+.bunny-playground__carrot,
+.bunny-playground__carrot-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.bunny-playground__carrot {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+}
+
+.bunny-playground__carrot-cursor {
+  position: fixed;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.bunny-playground__carrot-cursor.is-visible {
+  opacity: 1;
+}
+
+.bunny-playground__carrot .pixel-canvas,
+.bunny-playground__carrot-cursor .pixel-canvas {
+  display: grid;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.bunny-playground__carrot .pixel-canvas__cell,
+.bunny-playground__carrot-cursor .pixel-canvas__cell {
+  width: 100%;
+  height: 100%;
+}

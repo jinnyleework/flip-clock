@@ -1,9 +1,15 @@
+import { BUNNY_BUILD } from "./art/bunny.js";
 import { buildRunFrames } from "./art/bunny-frames.js";
 import { initBunnyExport } from "./bunny-export.js";
+import { cacheBunnyRunForGame, loadPreviewSpeed } from "./bunny-run-loader.js";
 import { loadBunnyFrames } from "./bunny-mesh-source.js";
+import {
+  createBlinkState,
+  meshWithBlink,
+  onRunCycleComplete,
+} from "./bunny-blink.js";
 import { renderMesh } from "./pixel-renderer.js";
 
-const SPEED_KEY = "bunny-preview-speed";
 const DEFAULT_FRAME_MS = 280;
 
 const canvas = document.querySelector("[data-pixel-art='bunny']");
@@ -15,24 +21,15 @@ let frameMs = DEFAULT_FRAME_MS;
 let frameIndex = 0;
 let lastTick = 0;
 let frames = [];
+const blinkState = createBlinkState();
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function loadSpeed() {
-  try {
-    const saved = Number(localStorage.getItem(SPEED_KEY));
-    if (saved >= 80 && saved <= 800) return saved;
-  } catch {
-    /* ignore */
-  }
-  return DEFAULT_FRAME_MS;
-}
-
 function saveSpeed(ms) {
   try {
-    localStorage.setItem(SPEED_KEY, String(ms));
+    localStorage.setItem("bunny-preview-speed", String(ms));
   } catch {
     /* ignore */
   }
@@ -46,9 +43,9 @@ function updateSpeedUI() {
   if (speedValue) speedValue.textContent = `${frameMs} ms`;
 }
 
-function drawFrame(index) {
+function drawFrame(index, now = performance.now()) {
   if (!canvas || !frames.length) return;
-  renderMesh(canvas, frames[index]);
+  renderMesh(canvas, meshWithBlink(frames[index], blinkState, now));
 }
 
 function startAnimation() {
@@ -61,8 +58,10 @@ function startAnimation() {
 
   const tick = (now) => {
     if (now - lastTick >= frameMs) {
-      frameIndex = (frameIndex + 1) % frames.length;
-      drawFrame(frameIndex);
+      const next = (frameIndex + 1) % frames.length;
+      if (next === 0) onRunCycleComplete(blinkState, now);
+      frameIndex = next;
+      drawFrame(frameIndex, now);
       lastTick = now;
     }
     requestAnimationFrame(tick);
@@ -72,7 +71,7 @@ function startAnimation() {
 }
 
 function init() {
-  frameMs = loadSpeed();
+  frameMs = loadPreviewSpeed();
   updateSpeedUI();
 
   speedSlider?.addEventListener("input", () => {
@@ -83,6 +82,11 @@ function init() {
 
   const { frames: loaded, source } = loadBunnyFrames();
   frames = buildRunFrames(loaded);
+  cacheBunnyRunForGame(frames, frameMs);
+
+  document.getElementById("play-runner-link")?.addEventListener("click", () => {
+    cacheBunnyRunForGame(frames, frameMs);
+  });
 
   if (stamp) {
     stamp.hidden = false;
@@ -101,6 +105,7 @@ function init() {
     getFrames: () => frames,
     getFrameMs: () => frameMs,
     getScale: () => Number(document.getElementById("export-scale")?.value ?? 16),
+    getBuild: () => BUNNY_BUILD,
   });
 }
 

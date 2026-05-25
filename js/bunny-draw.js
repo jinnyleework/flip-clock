@@ -1,4 +1,11 @@
+import { buildRunFrames } from "./art/bunny-frames.js";
+import {
+  cacheBunnyRunForGame,
+  downloadRunFramesModule,
+  loadPreviewSpeed,
+} from "./bunny-run-loader.js";
 import { saveFrameSequence } from "./bunny-mesh-source.js";
+import { BUNNY_BUILD, BUNNY_REST_MESH } from "./art/bunny.js";
 
 const SIZE = 20;
 const MAX_FRAMES = 12;
@@ -9,6 +16,7 @@ let isDrawing = false;
 let paintValue = 1;
 let activeIndex = 0;
 let ghostIndex = 0;
+let ghostSource = "frame";
 let showGhost = true;
 
 const board = document.getElementById("draw-board");
@@ -29,6 +37,28 @@ function emptyGrid() {
 function currentGrid() {
   return frameGrids[activeIndex];
 }
+
+function meshToGrid(rows, { offsetX, offsetY } = {}) {
+  const width = rows[0]?.length ?? 0;
+  const grid = emptyGrid();
+  const x0 = offsetX ?? Math.floor((SIZE - width) / 2);
+  const y0 = offsetY ?? Math.max(0, SIZE - rows.length - 1);
+
+  for (let y = 0; y < rows.length; y++) {
+    for (let x = 0; x < rows[y].length; x++) {
+      const v = Number(rows[y][x]);
+      if (!v) continue;
+      const gx = x0 + x;
+      const gy = y0 + y;
+      if (gx < 0 || gy < 0 || gx >= SIZE || gy >= SIZE) continue;
+      grid[gy][gx] = v;
+    }
+  }
+
+  return grid;
+}
+
+const REST_GHOST_GRID = meshToGrid(BUNNY_REST_MESH);
 
 function frameLabelAt(index) {
   return String(index + 1);
@@ -60,10 +90,10 @@ function syncBoard() {
   const grid = currentGrid();
   const useGhost =
     showGhost &&
-    ghostIndex !== activeIndex &&
-    ghostIndex >= 0 &&
-    ghostIndex < frameGrids.length;
-  const ghost = useGhost ? frameGrids[ghostIndex] : null;
+    ((ghostSource === "rest") ||
+      (ghostIndex !== activeIndex && ghostIndex >= 0 && ghostIndex < frameGrids.length));
+  const ghost =
+    !useGhost ? null : ghostSource === "rest" ? REST_GHOST_GRID : frameGrids[ghostIndex];
   const cells = board.children;
 
   for (let y = 0; y < SIZE; y++) {
@@ -138,7 +168,10 @@ function meshToCode(index, rows) {
 }
 
 function saveAllFrames() {
-  saveFrameSequence(frameGrids, SIZE, { ghostIndex, showGhost });
+  saveFrameSequence(frameGrids, SIZE, { ghostIndex, showGhost, ghostSource });
+  const trimmed = frameGrids.map((g) => gridToMesh(g, true)).filter((r) => r.length);
+  const cycle = buildRunFrames(trimmed);
+  if (cycle.length >= 2) cacheBunnyRunForGame(cycle, loadPreviewSpeed());
 }
 
 function clampGhostIndex() {
@@ -174,8 +207,12 @@ function moveFrame(index, direction) {
 function renderGhostSelect() {
   if (!ghostSelect) return;
 
-  const prev = ghostSelect.value;
   ghostSelect.replaceChildren();
+
+  const restOpt = document.createElement("option");
+  restOpt.value = "rest";
+  restOpt.textContent = "Sleeping bunny";
+  ghostSelect.appendChild(restOpt);
 
   frameGrids.forEach((_, i) => {
     const opt = document.createElement("option");
@@ -184,13 +221,13 @@ function renderGhostSelect() {
     ghostSelect.appendChild(opt);
   });
 
-  ghostSelect.value = String(ghostIndex);
+  ghostSelect.value = ghostSource === "rest" ? "rest" : String(ghostIndex);
   if (!ghostSelect.value && ghostSelect.options.length) {
-    ghostSelect.selectedIndex = 0;
-    ghostIndex = 0;
+    ghostSource = "rest";
+    ghostSelect.value = "rest";
   }
 
-  ghostSelect.disabled = !showGhost || frameGrids.length < 2;
+  ghostSelect.disabled = !showGhost;
 }
 
 function renderTabs() {
@@ -299,7 +336,9 @@ function updateExport() {
 
   if (frameLabel) {
     let note = "";
-    if (showGhost && ghostIndex !== activeIndex) {
+    if (showGhost && ghostSource === "rest") {
+      note = " · ghost: sleeping bunny";
+    } else if (showGhost && ghostIndex !== activeIndex) {
       note = ` · ghost: frame ${frameLabelAt(ghostIndex)}`;
     }
     frameLabel.textContent = `Editing frame ${frameLabelAt(activeIndex)}${note}`;
@@ -314,7 +353,7 @@ function loadFrames() {
     const raw = localStorage.getItem("bunny-draw-frames");
     if (raw) {
       const data = JSON.parse(raw);
-      const { size, grids, ghostIndex: gi, showGhost: sg } = data;
+      const { size, grids, ghostIndex: gi, showGhost: sg, ghostSource: gs } = data;
       if (size === SIZE && Array.isArray(grids) && grids.length >= MIN_FRAMES) {
         frameGrids = grids.map((rowData) => {
           const g = emptyGrid();
@@ -328,6 +367,7 @@ function loadFrames() {
         });
         ghostIndex = typeof gi === "number" ? gi : 0;
         showGhost = sg !== false;
+        ghostSource = gs === "rest" ? "rest" : "frame";
         if (ghostToggle) ghostToggle.checked = showGhost;
         clampGhostIndex();
         renderTabs();
@@ -415,8 +455,13 @@ ghostToggle?.addEventListener("change", () => {
 });
 
 ghostSelect?.addEventListener("change", () => {
-  ghostIndex = Number(ghostSelect.value);
-  clampGhostIndex();
+  if (ghostSelect.value === "rest") {
+    ghostSource = "rest";
+  } else {
+    ghostSource = "frame";
+    ghostIndex = Number(ghostSelect.value);
+    clampGhostIndex();
+  }
   syncBoard();
   saveAllFrames();
   updateExport();
@@ -457,6 +502,14 @@ document.getElementById("clear-btn")?.addEventListener("click", () => {
 });
 
 document.getElementById("export-btn")?.addEventListener("click", updateExport);
+
+document.getElementById("publish-game-btn")?.addEventListener("click", () => {
+  const trimmed = frameGrids.map((g) => gridToMesh(g, true)).filter((r) => r.length);
+  const cycle = buildRunFrames(trimmed);
+  if (cycle.length < 2) return;
+  cacheBunnyRunForGame(cycle, loadPreviewSpeed());
+  downloadRunFramesModule(cycle, loadPreviewSpeed(), BUNNY_BUILD);
+});
 
 document.getElementById("animate-btn")?.addEventListener("click", () => {
   saveAllFrames();

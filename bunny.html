@@ -12,6 +12,10 @@
       <p class="bunny-scene__hint">
         Cycles all drawn frames ·
         <a href="bunny-draw.html">edit frames</a>
+        <span aria-hidden="true"> · </span>
+        <a href="bunny-game.html" id="play-runner-link">play runner</a>
+        <span aria-hidden="true"> · </span>
+        <a href="bunny-playground.html">playground</a>
       </p>
       <div class="bunny-stage">
         <div
@@ -51,11 +55,14 @@
           <button type="button" class="bunny-export__btn" id="export-gif-btn">GIF</button>
           <button type="button" class="bunny-export__btn" id="export-sheet-btn">Sprite sheet</button>
           <button type="button" class="bunny-export__btn" id="export-webm-btn">WebM video</button>
+          <button type="button" class="bunny-export__btn" id="export-frames-js-btn">
+            Frames .js
+          </button>
         </div>
         <p class="bunny-export__status" id="export-status" aria-live="polite"></p>
       </section>
       <p class="bunny-build" id="bunny-build" hidden></p>
     </main>
-    <script type="module" src="js/bunny-page.js?v=9"></script>
+    <script type="module" src="js/bunny-page.js?v=11"></script>
   </body>
 </html>
